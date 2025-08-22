@@ -1,0 +1,19 @@
+@model GestionRestaurante.Models.Menu
+@{
+    ViewData["Title"] = "Detalles del Menú";
+}
+<h2>Detalles del Menú</h2>
+<div>
+    <h4>@Model.Nombre</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Descripción</dt>
+        <dd class="col-sm-10">@Model.Descripcion</dd>
+        <dt class="col-sm-2">Precio</dt>
+        <dd class="col-sm-10">@Model.Precio.ToString("C")</dd>
+        <dt class="col-sm-2">Disponible</dt>
+        <dd class="col-sm-10">@(Model.Disponible ? "Sí" : "No")</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.MenuId">Editar</a> |
+    <a asp-action="Index">Volver a la lista</a>
+</div>

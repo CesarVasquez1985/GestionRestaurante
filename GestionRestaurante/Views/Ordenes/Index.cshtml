@@ -1,0 +1,43 @@
+@model IEnumerable<GestionRestaurante.Models.Orden>
+
+@{
+    ViewData["Title"] = "Órdenes";
+}
+
+<h2>Órdenes</h2>
+<a asp-action="Create" class="btn btn-primary mb-2">Crear Orden</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Menús</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var orden in Model)
+    {
+        <tr>
+            <td>@orden.Cliente?.Nombre @orden.Cliente?.Apellido</td>
+            <td>@orden.Fecha.ToString("g")</td>
+            <td>
+                <ul>
+                @if (orden.OrdenesMenus != null)
+                {
+                    foreach (var om in orden.OrdenesMenus)
+                    {
+                        <li>@om.Menu?.Nombre (x@om.Cantidad)</li>
+                    }
+                }
+                </ul>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@orden.OrdenId" class="btn btn-sm btn-warning">Editar</a>
+                <a asp-action="Details" asp-route-id="@orden.OrdenId" class="btn btn-sm btn-info">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@orden.OrdenId" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

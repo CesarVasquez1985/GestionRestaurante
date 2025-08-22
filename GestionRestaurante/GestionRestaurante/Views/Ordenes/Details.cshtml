@@ -1,0 +1,27 @@
+@model GestionRestaurante.Models.Orden
+@{
+    ViewData["Title"] = "Detalles de la Orden";
+}
+<h2>Detalles de la Orden</h2>
+<div>
+    <h4>Cliente: @Model.Cliente?.Nombre @Model.Cliente?.Apellido</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Fecha</dt>
+        <dd class="col-sm-10">@Model.Fecha.ToString("g")</dd>
+        <dt class="col-sm-2">Menús</dt>
+        <dd class="col-sm-10">
+            <ul>
+            @if (Model.OrdenesMenus != null)
+            {
+                foreach (var om in Model.OrdenesMenus)
+                {
+                    <li>@om.Menu?.Nombre (x@om.Cantidad)</li>
+                }
+            }
+            </ul>
+        </dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.OrdenId">Editar</a> |
+    <a asp-action="Index">Volver a la lista</a>
+</div>
